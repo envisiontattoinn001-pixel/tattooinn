@@ -1,0 +1,159 @@
+// NEXT.JS / REACT VERSION – ENVISION TATTOO INN
+// Framework: Next.js (App Router compatible)
+// TailwindCSS assumed installed
+
+import { useState } from "react";
+
+export default function Home() {
+  const [ageVerified, setAgeVerified] = useState(false);
+
+  if (!ageVerified) {
+    return <AgeGate onAccept={() => setAgeVerified(true)} />;
+  }
+
+  return (
+    <main className="bg-black text-white font-sans">
+      <Header />
+      <Nav />
+      <Appointments />
+      <Location />
+      <Hours />
+      <Gallery title="Tattoo Gallery" images={['/tattoo1.jpg','/tattoo2.jpg']} />
+      <Gallery title="Piercing Gallery" images={['/piercing1.jpg','/piercing2.jpg']} />
+      <Gallery title="Interior Gallery" images={['/interior1.jpg','/interior2.jpg']} />
+      <CustomWork />
+      <InstagramFeed />
+      <WaiverForm />
+      <Footer />
+    </main>
+  );
+}
+
+function Header() {
+  return (
+    <header className="h-[70vh] flex flex-col justify-center items-center bg-cover bg-center" style={{backgroundImage:'url(/hero.jpg)'}}>
+      <h1 className="text-5xl font-serif tracking-widest">ENVISION TATTOO INN</h1>
+      <p className="mt-4 text-gray-300">Tattoos • Piercings • Custom Art</p>
+    </header>
+  );
+}
+
+function Nav() {
+  return (
+    <nav className="sticky top-0 bg-black flex justify-center gap-6 p-4 text-sm">
+      {['Appointments','Location','Hours','Gallery','Custom','Social'].map(i => (
+        <a key={i} href={`#${i.toLowerCase()}`} className="hover:text-red-600">{i}</a>
+      ))}
+    </nav>
+  );
+}
+
+function Appointments() {
+  return (
+    <section id="appointments" className="p-12 max-w-4xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Book an Appointment</h2>
+      <form className="grid gap-4">
+        <input className="p-3 rounded text-black" placeholder="Full Name" />
+        <input className="p-3 rounded text-black" placeholder="Email" />
+        <input className="p-3 rounded text-black" placeholder="Phone" />
+        <textarea className="p-3 rounded text-black" placeholder="Tattoo / Piercing Details" />
+        <button className="bg-red-700 p-3 rounded">Submit Request</button>
+      </form>
+    </section>
+  );
+}
+
+function Location() {
+  return (
+    <section id="location" className="p-12 max-w-5xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Location</h2>
+      <iframe className="w-full h-64 rounded" src="https://www.google.com/maps?q=tattoo+shop&output=embed" />
+    </section>
+  );
+}
+
+function Hours() {
+  return (
+    <section id="hours" className="p-12 max-w-4xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Hours</h2>
+      <p>Mon–Fri: 12PM – 9PM</p>
+      <p>Sat: 12PM – 10PM</p>
+      <p>Sun: Appointment Only</p>
+    </section>
+  );
+}
+
+function Gallery({ title, images }) {
+  return (
+    <section className="p-12 max-w-6xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">{title}</h2>
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        {images.map((img, i) => (
+          <img key={i} src={img} className="rounded-xl" />
+        ))}
+      </div>
+    </section>
+  );
+}
+
+function CustomWork() {
+  return (
+    <section id="custom" className="p-12 max-w-4xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Custom Work</h2>
+      <p>Every piece is designed exclusively for the client. No flash copies.</p>
+    </section>
+  );
+}
+
+function InstagramFeed() {
+  return (
+    <section id="social" className="p-12 max-w-6xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Instagram</h2>
+      {/* Instagram Graph API required */}
+      <iframe
+        src="https://www.instagram.com/envisiontattooinn/embed"
+        className="w-full h-96 rounded"
+      />
+      <p className="text-gray-400 mt-4">Auto-posting handled via Meta API or tools like Buffer / Zapier.</p>
+    </section>
+  );
+}
+
+function WaiverForm() {
+  return (
+    <section className="p-12 max-w-4xl mx-auto">
+      <h2 className="text-3xl font-serif mb-6">Tattoo & Piercing Waiver</h2>
+      <form className="grid gap-4">
+        <input className="p-3 rounded text-black" placeholder="Legal Name" />
+        <input type="date" className="p-3 rounded text-black" />
+        <label className="flex gap-2 items-center">
+          <input type="checkbox" /> I confirm I am 18+ and consent to tattooing/piercing.
+        </label>
+        <button className="bg-red-700 p-3 rounded">Sign & Submit</button>
+      </form>
+    </section>
+  );
+}
+
+function AgeGate({ onAccept }) {
+  return (
+    <div className="fixed inset-0 bg-black flex flex-col justify-center items-center text-center p-8">
+      <h2 className="text-4xl font-serif mb-4">Age Verification</h2>
+      <p className="mb-6">You must be 18 years or older to enter.</p>
+      <button onClick={onAccept} className="bg-red-700 px-6 py-3 rounded">I am 18+</button>
+    </div>
+  );
+}
+
+function Footer() {
+  return (
+    <footer className="p-6 text-center text-gray-500">
+      © 2026 Envision Tattoo Inn
+    </footer>
+  );
+}
+
+// META + TIKTOK API NOTES
+// Instagram/Facebook: Meta Graph API (Business Account required)
+// TikTok: TikTok for Developers API
+// Auto-posting usually handled server-side via Node + cron or Zapier
